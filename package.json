@@ -4,20 +4,39 @@
 	"icon": "hub",
 	"version": "1.0.0",
 	"license": "MIT",
+	"author": {
+		"name": "Alan Tiller",
+		"email": "alan@alantiller.com",
+		"url": "https://github.com/alantiller"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/alantiller/directus-extension-api-management.git"
+	},
+	"homepage": "https://github.com/alantiller/directus-extension-api-management#readme",
+	"bugs": {
+		"url": "https://github.com/alantiller/directus-extension-api-management/issues"
+	},
 	"keywords": [
 		"directus",
 		"directus-extension",
 		"directus-extension-bundle",
 		"api-management",
 		"api-gateway",
+		"apim",
 		"flows",
 		"openapi"
 	],
 	"type": "module",
 	"files": [
 		"dist",
-		"README.md"
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"directus:extension": {
 		"type": "bundle",
 		"path": {
@@ -58,7 +77,8 @@
 		"validate": "directus-extension validate",
 		"typecheck": "tsc --noEmit",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"prepublishOnly": "npm run typecheck && npm test && npm run build && npm run validate"
 	},
 	"devDependencies": {
 		"@directus/extensions-sdk": "^18.1.2",
